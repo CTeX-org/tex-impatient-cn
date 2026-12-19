@@ -21,134 +21,166 @@
 %
 \chardef\chinesefont = 2
 \ifcase\chinesefont
-  \def\song{Adobe Song Std}
-  \def\hei{Adobe Heiti Std}
-  \def\kai{Adobe Kaiti Std}
-  \def\fang{Adobe Fangsong Std}
+  \def\zhsong{Adobe Song Std}
+  \def\zhhei{Adobe Heiti Std}
+  \def\zhkai{Adobe Kaiti Std}
+  \def\zhfang{Adobe Fangsong Std}
 \or
-  \def\song{SimSun}
-  \def\hei{SimHei}
-  \def\kai{KaiTi}
-  \def\fang{FangSong}
+  \def\zhsong{SimSun}
+  \def\zhhei{SimHei}
+  \def\zhkai{KaiTi}
+  \def\zhfang{FangSong}
 \or
-  \def\song{FandolSong}
-  \def\hei{FandolHei}
-  \def\kai{FandolKai}
-  \def\fang{FandolFang}
+  \def\zhsong{FandolSong}
+  \def\zhhei{FandolHei}
+  \def\zhkai{FandolKai}
+  \def\zhfang{FandolFang}
 \fi
 %
 \newif\ifxecjk \xecjktrue
-\ifxecjk
-  \font\CJKfont="\song" at 10pt
-  \input xeCJK-base
-  \def\letfont{\let\CJKfont}
-  \xeCJKenablechecksingle
-  \normalspacedchars{-}
-\else
-  \font\zhfont="\song" at 10pt
+\input iftex.sty
+\ifLuaTeX
+  \let\teximpatientRequirePackage\RequirePackage
+  \let\teximpatientNewif\newif
+  \def\teximpatientPlainNewif#1{\csname @plainnewif\endcsname#1}
+  \let\RequirePackage\relax
+  \let\newif\teximpatientPlainNewif
+  \input ctablestack.sty
+  \input luatexja.sty
+  \let\newif\teximpatientNewif
+  \let\RequirePackage\teximpatientRequirePackage
+  \catcode32=10
+  \def\song{\zhsong:-kern;jfm=quanjiao}
+  \def\hei{\zhhei:-kern;jfm=quanjiao}
+  \def\kai{\zhkai:-kern;jfm=quanjiao}
+  \def\fang{\zhfang:-kern;jfm=quanjiao}
+  \jfont\zhfont="\song" at 10pt
   \def\zhpunctfont{\zhfont}
-  \input zhspacing.sty
-  \zhspacing
-  \def\letfont{\let\zhfont}
+  \def\letfont#1{#1}
+\else
+  \def\jfont{\font}
+  \let\song\zhsong
+  \let\hei\zhhei
+  \let\kai\zhkai
+  \let\fang\zhfang
+  \ifXeTeX
+    \ifxecjk
+      \font\CJKfont="\song" at 10pt
+      \input xeCJK-base
+      \def\letfont{\let\CJKfont}
+      \xeCJKenablechecksingle
+      \normalspacedchars{-}
+    \else
+      \font\zhfont="\song" at 10pt
+      \def\zhpunctfont{\zhfont}
+      \input zhspacing.sty
+      \zhspacing
+      \def\letfont{\let\zhfont}
+    \fi
+  \else
+    \font\zhfont="\song" at 10pt
+    \def\zhpunctfont{\zhfont}
+    \def\letfont#1{#1}
+  \fi
 \fi
 %
 \font\enfiverm = cmr5
-\font\zhfiverm = "\song" at 5pt
+\jfont\zhfiverm = "\song" at 5pt
 \def\fiverm{\enfiverm\letfont\zhfiverm}
 \font\ensevenrm = cmr7
-\font\zhsevenrm = "\song" at 7pt
+\jfont\zhsevenrm = "\song" at 7pt
 \def\sevenrm{\ensevenrm\letfont\zhsevenrm}
 \font\eneightrm = cmr8
-\font\zheightrm = "\song" at 8pt
+\jfont\zheightrm = "\song" at 8pt
 \def\eightrm{\eneightrm\letfont\zheightrm}
 \font\enninerm = cmr9 % Glue pictures, small caps for ASCII.
-\font\zhninerm = "\song" at 9pt
+\jfont\zhninerm = "\song" at 9pt
 \def\ninerm{\enninerm\letfont\zhninerm}
 %\font\tenrm = xcmr10 % with our kerning
 \font\entenrm = cmr10 % don't have the xcmr10 source any more
-\font\zhtenrm = "\song"  at 10pt
+\jfont\zhtenrm = "\song"  at 10pt
 \def\tenrm{\entenrm\letfont\zhtenrm}
 \font\enoldtenrm = cmr10 % straight CM
-\font\zholdtenrm = "\song"  at 10pt
+\jfont\zholdtenrm = "\song"  at 10pt
 \def\oldtenrm{\enoldtenrm\letfont\zholdtenrm}
 \font\entwelverm = cmr12
-\font\zhtwelverm = "\song"  at 12pt
+\jfont\zhtwelverm = "\song"  at 12pt
 \def\twelverm{\entwelverm\letfont\zhtwelverm}
 \font\entwentysixrm = cmr10 at 26pt
-\font\zhtwentysixrm = "\hei"  at 26pt
+\jfont\zhtwentysixrm = "\hei"  at 26pt
 \def\twentysixrm{\entwentysixrm\letfont\zhtwentysixrm}
 %
 \font\eneightit = cmti8
-\font\zheightit = "\kai" at 8pt
+\jfont\zheightit = "\kai" at 8pt
 \def\eightit{\eneightit\letfont\zheightit}
 \font\ennineit = cmti9
-\font\zheightit = "\kai" at 9pt
+\jfont\zheightit = "\kai" at 9pt
 \def\nineit{\ennineit\letfont\zhnineit}
 \font\entenit = cmti10
-\font\zhtenit = "\kai" at 10pt
+\jfont\zhtenit = "\kai" at 10pt
 \def\tenit{\entenit\letfont\zhtenit}
 %
 \font\eneighttt = cmtt8
-\font\zheighttt = "\fang" at 8pt
+\jfont\zheighttt = "\fang" at 8pt
 \def\eighttt{\eneighttt\letfont\zheighttt}
 \font\ententt = cmtt10
-\font\zhtentt = "\fang" at 10pt
+\jfont\zhtentt = "\fang" at 10pt
 \def\tentt{\ententt\letfont\zhtentt}
 \font\eneleventt = cmtt10 at 11pt
-\font\zheleventt = "\fang" at 11pt
+\jfont\zheleventt = "\fang" at 11pt
 \def\elventt{\enelventt\letfont\zhelventt}
 \font\entwelvett = cmtt10 scaled \magstep2
-\font\zhtwelvett = "\fang" at 12pt
+\jfont\zhtwelvett = "\fang" at 12pt
 \def\twelvett{\entwelvett\letfont\zhtwelvett}
 %
 \font\entenbt = cmtt10
-\font\zhtenbt = "\fang" at 10pt
+\jfont\zhtenbt = "\fang" at 10pt
 \def\tenbt{\entenbt\letfont\zhtenbt}
 %
 \font\enelevensf = cmss10 scaled\magstephalf
-\font\zhelevensf = "\hei" at 11pt
+\jfont\zhelevensf = "\hei" at 11pt
 \def\elevensf{\enelevensf\letfont\zhelevensf}
 \font\enfourteensf = cmss10 scaled\magstep2
-\font\zhfourteensf = "\hei" at 14pt
+\jfont\zhfourteensf = "\hei" at 14pt
 \def\fourteensf{\enfourteensf\letfont\zhfourteensf}
 %
 \font\eneightbf = cmbx8
-\font\zheightbf = "\hei" at 8pt
+\jfont\zheightbf = "\hei" at 8pt
 \def\eightbf{\eneightbf\letfont\zheightbf}
 \font\entenbf = cmbx10
-\font\zhtenbf = "\hei" at 10pt
+\jfont\zhtenbf = "\hei" at 10pt
 \def\tenbf{\entenbf\letfont\zhtenbf}
 \font\enelevenbf = cmbx10 scaled \magstephalf
-\font\zhelevenbf = "\hei" at 11pt
+\jfont\zhelevenbf = "\hei" at 11pt
 \def\elevenbf{\enelevenbf\letfont\zhelevenbf}
 \font\entwelvebf = cmbx12
-\font\zhtwelvebf = "\hei" at 12pt
+\jfont\zhtwelvebf = "\hei" at 12pt
 \def\twelvebf{\entwelvebf\letfont\zhtwelvebf}
 \font\enthirtysixbf = cmbx10 at 36pt
-\font\zhthirtysixbf = "\hei" at 36pt
+\jfont\zhthirtysixbf = "\hei" at 36pt
 \def\thirtysixbf{\enthirtysixbf\letfont\zhthirtysixbf}
 %
 \font\entenbi = cmbxti10
-\font\zhtenbi = "\hei" at 10pt
+\jfont\zhtenbi = "\hei" at 10pt
 \def\tenbi{\entenbi\letfont\zhtenbi}
 \font\enelevenbi= cmbxti10 scaled \magstephalf
-\font\zhelevenbi = "\hei" at 11pt
+\jfont\zhelevenbi = "\hei" at 11pt
 \def\elevenbi{\enelevenbi\letfont\zhelevenbi}
 \font\enfourteenbi= cmbxti10 scaled \magstep2
-\font\zhfourteenbi = "\hei" at 14pt
+\jfont\zhfourteenbi = "\hei" at 14pt
 \def\fourteenbi{\enfourteenbi\letfont\zhfourteenbi}
 %
 \font\entensc = cmcsc10
-\font\zhtensc = "\fang" at 10pt
+\jfont\zhtensc = "\fang" at 10pt
 \def\tensc{\entensc\letfont\zhtensc}
 \font\eneightsl = cmsl8
-\font\zheightsl = "\fang" at 8pt
+\jfont\zheightsl = "\fang" at 8pt
 \def\eightsl{\eneightsl\letfont\zheightsl}
 \font\eneighti = cmmi8
-\font\zheighti = "\kai" at 8pt
+\jfont\zheighti = "\kai" at 8pt
 \def\eighti{\eneighti\letfont\zheighti}
 \font\eneightsy = cmsy8
-\font\zheightsy = "\song" at 8pt
+\jfont\zheightsy = "\song" at 8pt
 \def\eightsy{\eneightsy\letfont\zheightsy}
 
 % % Optima fonts.
@@ -328,9 +360,13 @@
 
 % We don't want any automatic hyphenation within the code font
 
+\ifLuaTeX\else
 \hyphenchar\zhtentt = -1
+\fi
 \hyphenchar\ententt = -1
+\ifLuaTeX\else
 \hyphenchar\zheighttt = -1
+\fi
 \hyphenchar\eneighttt = -1
 
 
