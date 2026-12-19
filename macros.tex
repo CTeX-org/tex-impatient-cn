@@ -35,7 +35,8 @@
 \endgroup
 
 % This must come before config.tex.
-\input eplain3
+\input luatex85.sty
+\input eplain
 
 % Define configuration switches and then read their values.
 %
@@ -729,7 +730,8 @@
   \def\imgsize{\iftrimpage width 7.375in height 0in depth 9.25in%
                \else width 210mm height 0mm depth 297mm\fi}%
   \ifpdf
-     \pdfimage \imgsize {\imgfile}%
+     \saveimageresource\imgsize{\imgfile}%
+     \useimageresource\lastsavedimageresourceindex%
    \else
      \special{pdf:image \imgsize (\imgfile)}%
   \fi
