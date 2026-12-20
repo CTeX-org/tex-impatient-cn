@@ -35,7 +35,8 @@
 \endgroup
 
 % This must come before config.tex.
-\input eplain3
+\input luatex85.sty
+\input eplain
 
 % Define configuration switches and then read their values.
 %
@@ -729,7 +730,8 @@
   \def\imgsize{\iftrimpage width 7.375in height 0in depth 9.25in%
                \else width 210mm height 0mm depth 297mm\fi}%
   \ifpdf
-     \pdfimage \imgsize {\imgfile}%
+     \saveimageresource\imgsize{\imgfile}%
+     \useimageresource\lastsavedimageresourceindex%
    \else
      \special{pdf:image \imgsize (\imgfile)}%
   \fi
@@ -756,7 +758,7 @@
 % previous chapter ended on a left-hand (i.e., even) page, we have to
 % eject an extra blank page.
 %
-\outer\def\chapter#1 \par{%
+\outer\def\chapter#1\par{%
    \ifcompletebook % Don't do the blank pages for proof copies.
       \blankpage % the illustration page
       % The first real chapter starts on page 1.
@@ -859,7 +861,7 @@
 % The heading flag is turned on by headings and turned off
 % at the start of a description.
 %
-\outer\def\section#1 \par{%
+\outer\def\section#1\par{%
    \bookmark{2}{#1}%
    \par % be sure we're in vertical mode
    \saveskip = \lastskip % will be 0 if no skip
@@ -888,7 +890,7 @@
 % Subsections.  We don't want a break at the glue if we were preceded by
 % a \nobreak.
 %
-\def\subsection#1 \par{%
+\def\subsection#1\par{%
    \bookmark{3}{#1}%
    \par % be sure we're in vertical mode
    \saveskip = \lastskip % will be 0 if no skip
@@ -1294,7 +1296,7 @@
 
 % \frontchapter doesn't care if we're on an even page or an odd page.
 %
-\def\frontchapter#1 \par{%
+\def\frontchapter#1\par{%
    \def\chaptername{#1}%
    \bookmark{1}{\chaptername}%
    \leftline{%
@@ -1565,7 +1567,7 @@
 % suitable for the mini-index.  It even works for concepts with several words
 % or containing control sequences like `\ascii'.
 %
-\def\concept#1 \par{%
+\def\concept#1\par{%
    \par
    %k \cmdbreak
    \penalty\conceptpenalty\vskip\aboveconceptskip
